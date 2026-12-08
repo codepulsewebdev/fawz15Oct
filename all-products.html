@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>All Products | FAWZ Haberdashery</title>
+    <link rel="stylesheet" href="fawz-site.css">
+    <style>
+        body { margin: 0; font-family: system-ui, sans-serif; color: #232126; background: #faf8f8; }
+        .catalogue-top { background: #9e171c; color: white; }
+        .catalogue-top nav, .product-index { max-width: 66rem; margin: auto; padding: 1rem 1.25rem; }
+        .catalogue-top nav { display: flex; justify-content: space-between; gap: .75rem 1.5rem; flex-wrap: wrap; }
+        .catalogue-top a { color: white; }
+        .catalogue-top strong { font-size: 1.1rem; }
+        .product-index h1 { margin: 1.5rem 0 1rem; font-size: clamp(2rem, 5vw, 3rem); }
+        .index-filters { display: grid; grid-template-columns: minmax(14rem, 2fr) minmax(12rem, 1fr); gap: 1rem; }
+        .index-filters label { display: grid; gap: .45rem; font-weight: 600; }
+        .index-filters input, .index-filters select { min-width: 0; width: 100%; box-sizing: border-box; padding: .65rem; font: inherit; border: 1px solid #9f9596; border-radius: .4rem; background: white; }
+        .index-results { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .55rem; }
+        .index-results a { display: block; padding: .75rem 1rem; color: #781116; border: 1px solid #e3dada; border-radius: .4rem; background: white; }
+        .index-results small { display: block; margin-top: .25rem; color: #504a4c; }
+        #index-more { font: inherit; padding: .65rem 1.2rem; border: 1px solid #9e171c; background: white; color: #781116; border-radius: .4rem; cursor: pointer; }
+        @media (max-width: 38rem) { .index-filters { grid-template-columns: 1fr; } }
+    </style>
+    <script src="fawz-product-index.js" defer></script>
+</head>
+<body>
+    <header class="catalogue-top">
+        <nav aria-label="Main navigation">
+            <strong><a href="home.html">FAWZ Haberdashery</a></strong>
+            <a href="category-index.html">Categories</a>
+        </nav>
+    </header>
+    <main class="product-index">
+        <h1>All Products</h1>
+        <div class="index-filters">
+            <label>Search products <input type="search" id="index-query" placeholder="Product, colour, size or code"></label>
+            <label>Category <select id="index-category"><option value="">All categories</option></select></label>
+        </div>
+        <p id="index-status" role="status">Loading catalogue…</p>
+        <ul id="index-results" class="index-results"></ul>
+        <button id="index-more" type="button" hidden>Show more products</button>
+        <noscript><p><a href="home.html#product-showcase">Browse categories</a></p></noscript>
+    </main>
+</body>
+</html>

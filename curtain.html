@@ -252,13 +252,14 @@ function applyCardImages(){
   });
 }
 
-function openProduct(card){
+function openProduct(card, variantIndex = 0){
   const groupId = card.dataset.groupId;
   selectedGroup = productGroups[groupId];
   if(!selectedGroup) return;
 
   const variantSelect = document.getElementById('variantSelect');
   variantSelect.innerHTML = selectedGroup.options.map((option,index)=>`<option value="${index}">${option.name}</option>`).join('');
+  variantSelect.value = String(variantIndex);
   document.getElementById('variantLabel').textContent = selectedGroup.label || 'Option';
   document.getElementById('modalTitle').textContent = selectedGroup.title;
   document.getElementById('modalCategory').textContent = selectedGroup.category;
@@ -353,7 +354,20 @@ function filterProducts(){
 document.getElementById('searchBox').addEventListener('input', filterProducts);
 document.getElementById('categoryFilter').addEventListener('change', filterProducts);
 window.addEventListener('click', e => {if(e.target === document.getElementById('productModal')) closeModal();});
-document.addEventListener('DOMContentLoaded', applyCardImages);
+document.addEventListener('DOMContentLoaded', () => {
+  applyCardImages();
+  const productId = new URLSearchParams(location.search).get('product');
+  if (!productId) return;
+
+  for (const card of document.querySelectorAll('.product-card[data-group-id]')) {
+    const group = productGroups[card.dataset.groupId];
+    const index = group?.options.findIndex(option => option.productId === productId);
+    if (index >= 0) {
+      openProduct(card, index);
+      break;
+    }
+  }
+});
 
 /* Front-end deterrents only: these discourage casual copying, right-clicking, dragging, printing and common screenshot/inspect shortcuts. */
 document.addEventListener('contextmenu', event => event.preventDefault());

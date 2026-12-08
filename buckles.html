@@ -143,47 +143,47 @@ nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}nav a{color:var(--fa
         <div class="option-grid">
             <div class="option" onclick="selectOption(this, 'Silver 1', 'silver')">
                 <img src="images/Fancy buckles - silver/0002.jpg">
-                <p>Silver 10</p>
+                <p>Silver 1</p>
             </div>
             <div class="option" onclick="selectOption(this, 'Silver 2', 'silver')">
                 <img src="images/Fancy buckles - silver/0003.jpg">
-                <p>Silver 11</p>
+                <p>Silver 2</p>
             </div>
             <div class="option" onclick="selectOption(this, 'Silver 3', 'silver')">
                 <img src="images/Fancy buckles - silver/0004.jpg">
-                <p>Silver 12</p>
+                <p>Silver 3</p>
             </div>
             <div class="option" onclick="selectOption(this, 'Silver 4', 'silver')">
                 <img src="images/Fancy buckles - silver/0005.jpg">
-                <p>Silver 13</p>
+                <p>Silver 4</p>
             </div>
             <div class="option" onclick="selectOption(this, 'Silver 5', 'silver')">
                 <img src="images/Fancy buckles - silver/0006.jpg">
-                <p>Silver 14</p>
+                <p>Silver 5</p>
             </div>
             <div class="option" onclick="selectOption(this, 'Silver 6', 'silver')">
                 <img src="images/Fancy buckles - silver/0007.jpg">
-                <p>Silver 15</p>
+                <p>Silver 6</p>
             </div>
             <div class="option" onclick="selectOption(this, 'Silver 7', 'silver')">
                 <img src="images/Fancy buckles - silver/0008.jpg">
-                <p>Silver 16</p>
+                <p>Silver 7</p>
             </div>
             <div class="option" onclick="selectOption(this, 'Silver 8', 'silver')">
                 <img src="images/Fancy buckles - silver/0009.jpg">
-                <p>Silver 17</p>
+                <p>Silver 8</p>
             </div>
             <div class="option" onclick="selectOption(this, 'Silver 9', 'silver')">
                 <img src="images/Fancy buckles - silver/0010.jpg">
-                <p>Silver 18</p>
+                <p>Silver 9</p>
             </div>
             <div class="option" onclick="selectOption(this, 'Silver 10', 'silver')">
                 <img src="images/Fancy buckles - silver/0011.jpg">
-                <p>Silver 19</p>
+                <p>Silver 10</p>
             </div>
             <div class="option" onclick="selectOption(this, 'Silver 11', 'silver')">
                 <img src="images/Fancy buckles - silver/0012.jpg">
-                <p>Silver 20</p>
+                <p>Silver 11</p>
             </div>
             
         </div>
@@ -241,6 +241,24 @@ function handleAddToCart(type){
  const cart=JSON.parse(window.FawzCart.getItem('cart')||'[]');cart.push({product:'Fancy Buckle '+type+' — '+design,productId,category:'Buckles',qty,variant:design,color:type});window.FawzCart.setItem('cart',JSON.stringify(cart));
  window.FawzCartNotice.show('Added to cart: Fancy Buckle '+type+' — '+design);closeModal(type+'Modal');
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    const productId = new URLSearchParams(location.search).get('product');
+    const match = /^fancy-buckle-(gold|silver)-(design|silver)-(\d+)$/.exec(productId || '');
+    if (!match) return;
+
+    const [, type, designType, number] = match;
+    if (designType !== (type === 'gold' ? 'design' : 'silver')) return;
+
+    const modalId = type + 'Modal';
+    const name = (type === 'gold' ? 'Design ' : 'Silver ') + number;
+    const option = Array.from(document.querySelectorAll('#' + modalId + ' .option'))
+        .find(item => item.querySelector('p')?.textContent.trim() === name);
+    if (option) {
+        openModal(modalId);
+        selectOption(option, name, type);
+    }
+});
 
 window.onclick = function(event){
     if (event.target.classList.contains('modal')) {
